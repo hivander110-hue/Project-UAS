@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <script>
+    if (!sessionStorage.getItem("userLogin")) {
+      location.replace("login.html");
+    }
+    try {
+      var tema = localStorage.getItem("perpus_tema");
+      if (tema) document.documentElement.setAttribute("data-theme", tema);
+    } catch (e) { }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Buku - Perpustakaan Pintar</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body data-page="katalog">
+  <header class="header">
+    <a class="logo" href="index.html">📚 Perpustakaan Pintar</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <div class="header-menu" id="headerMenu">
+      <nav>
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="peminjaman.html">Peminjaman</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-chip" id="userChip"></span>
+        <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">🌙</button>
+        <button class="icon-btn" id="logoutBtn">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="section__subheader">Koleksi Kami</p>
+      <h1>Katalog Buku</h1>
+      <p>Cari buku, cek stok, lalu klik Pinjam untuk mengajukan peminjaman.</p>
+    </section>
+
+    <section class="block">
+      <div class="toolbar">
+        <input id="cari" type="search" placeholder="Cari judul atau penulis..." aria-label="Cari buku">
+        <select id="filterKategori" aria-label="Filter kategori">
+          <option value="">Semua kategori</option>
+        </select>
+      </div>
+      <p class="hint" id="jumlahHasil" role="status" style="margin-bottom:18px"></p>
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>📚 Perpustakaan Pintar</h4>
+        <p>Layanan peminjaman buku dari berbagai perpustakaan di Karawang.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="peminjaman.html">Peminjaman</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <p>Karawang, Jawa Barat</p>
+        <p>perpus@contoh.ac.id</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Perpustakaan Pintar. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>

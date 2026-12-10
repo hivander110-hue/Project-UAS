@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk - Perpustakaan Pintar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2f6f4f;
+      --text: #1f2a24;
+      --muted: #5f6f66;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      color: var(--text);
+    }
+
+    .login-page {
+      min-height: 100vh;
+      background: #e9f0e9;
+    }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 32px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 10px 28px rgba(25, 55, 38, 0.1);
+    }
+
+    .login-card.shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .login-logo {
+      display: block;
+      text-align: center;
+      margin-bottom: 22px;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .login-card h1,
+    .login-sub {
+      text-align: center;
+    }
+
+    .login-card h1 {
+      margin-bottom: 6px;
+      font-size: 1.6rem;
+      line-height: 1.25;
+    }
+
+    .login-sub {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .login-card label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: 600;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #ccd5ce;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .login-card input:focus {
+      outline: 2px solid #8bb69d;
+      border-color: var(--primary);
+    }
+
+    .pw-row {
+      position: relative;
+    }
+
+    .pw-row input {
+      padding-right: 84px;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pw-toggle:hover {
+      background: #e9f0e9;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 12px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--primary);
+      color: white;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .message {
+      min-height: 1.4em;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .message.error {
+      color: #b3261e;
+    }
+
+    .login-hint {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+  </style>
+
+  <script>
+    // Halaman tujuan setelah login
+    var HALAMAN_TUJUAN = "index.html";
+
+    // Kalau sudah login, langsung lempar ke beranda
+    if (sessionStorage.getItem("userLogin")) {
+      location.replace(HALAMAN_TUJUAN);
+    }
+  </script>
+</head>
+
+<body class="login-page">
+  <main class="login-wrap">
+    <div class="login-card" id="loginCard">
+      <a class="login-logo" href="login.html">📚 Perpustakaan Pintar</a>
+      <h1>Masuk ke akun kamu</h1>
+      <p class="login-sub">Gunakan akun untuk mulai meminjam buku.</p>
+
+      <form id="formLogin" novalidate>
+        <label for="username">NIM / Nomor Anggota</label>
+        <input id="username" type="text" autocomplete="username" placeholder="Contoh: admin" required>
+
+        <label for="password">Kata Sandi</label>
+        <div class="pw-row">
+          <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi"
+            required>
+          <button type="button" id="togglePw" class="pw-toggle" aria-label="Tampilkan kata sandi">Lihat</button>
+        </div>
+
+        <button class="submit-btn" type="submit">Masuk</button>
+        <p id="pesanLogin" class="message error" role="alert"></p>
+      </form>
+
+      <p class="login-hint">
+        Akun demo (untuk tugas, bukan sistem keamanan sungguhan):<br>
+        <strong>admin</strong> / <strong>12345</strong> &nbsp;·&nbsp; <strong>mahasiswa</strong> / <strong>perpus123</strong>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    // Daftar akun demo (belum pakai database / server)
+    const akunDemo = [
+      { username: "admin", password: "12345", nama: "Admin" },
+      { username: "mahasiswa", password: "perpus123", nama: "Mahasiswa" }
+    ];
+
+    const formLogin = document.getElementById("formLogin");
+    const pesanLogin = document.getElementById("pesanLogin");
+    const inputPassword = document.getElementById("password");
+    const togglePw = document.getElementById("togglePw");
+    const kartu = document.getElementById("loginCard");
+
+    function gagal(teks) {
+      pesanLogin.textContent = teks;
+      kartu.classList.remove("shake");
+      void kartu.offsetWidth; // restart animasi
+      kartu.classList.add("shake");
+    }
+
+    // Tombol lihat / sembunyikan kata sandi
+    togglePw.addEventListener("click", function () {
+      const tersembunyi = inputPassword.type === "password";
+      inputPassword.type = tersembunyi ? "text" : "password";
+      togglePw.textContent = tersembunyi ? "Sembunyi" : "Lihat";
+      togglePw.setAttribute(
+        "aria-label",
+        tersembunyi ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"
+      );
+    });
+
+    formLogin.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = inputPassword.value;
+
+      if (!username || !password) {
+        gagal("Isi NIM / nomor anggota dan kata sandi dulu.");
+        return;
+      }
+
+      const akun = akunDemo.find(function (a) {
+        return a.username === username && a.password === password;
+      });
+
+      if (!akun) {
+        gagal("NIM / nomor anggota atau kata sandi salah. Coba lagi.");
+        inputPassword.value = "";
+        inputPassword.focus();
+        return;
+      }
+
+      // Simpan status login selama tab/browser masih terbuka
+      sessionStorage.setItem("userLogin", JSON.stringify({ username: akun.username, nama: akun.nama }));
+      location.href = HALAMAN_TUJUAN;
+    });
+  </script>
+</body>
+
+</html>
